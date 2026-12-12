@@ -3,7 +3,7 @@
 File ini mendokumentasikan konfigurasi **Model**, **System Instructions**, dan **Structured Output Schema** yang digunakan di Google AI Studio maupun backend `app.py`.
 
 ## Model
-- **Model:** `gemini-2.5-flash`
+- **Model:** `gemini-3.5-flash-lite`
 - **Temperature:** `0.1` (menjaga presisi angka nominal Rupiah dan konsistensi JSON)
 - **Response MIME Type:** `application/json`
 

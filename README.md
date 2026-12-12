@@ -1,6 +1,6 @@
 # StrukKu AI — Everyday Problem Solver with AI (DevFest 2026 Hackathon)
 
-**StrukKu AI** adalah aplikasi web berbasis **Google AI Studio (Gemini 2.5 Flash)** dan **Google Cloud Run** yang menyelesaikan masalah sehari-hari dalam mencatat pengeluaran harian dan membagi tagihan (*split bill*) secara adil dari foto struk belanja maupun catatan teks bebas.
+**StrukKu AI** adalah aplikasi web berbasis **Google AI Studio (Gemini 3.5 Flash-Lite)** dan **Google Cloud Run** yang menyelesaikan masalah sehari-hari dalam mencatat pengeluaran harian dan membagi tagihan (*split bill*) secara adil dari foto struk belanja maupun catatan teks bebas.
 
 ## Fitur Utama
 - **Multimodal Receipt Scanner:** Unggah foto dari galeri, seret & lepas (*drag-and-drop*), ambil langsung via kamera HP (dengan kompresi gambar otomatis), atau gunakan 3 **Struk Sampel 1-Klik** bawaan. Gemini otomatis mengekstrak daftar item, harga satuan, pajak (PPN/PB1), *service charge*, diskon, dan total akhir.
@@ -51,7 +51,7 @@ gcloud run deploy strukku-ai \
 Setelah selesai, Cloud Run akan memberikan URL publik aktif seperti `https://strukku-ai-xxxxx-et.a.run.app` yang langsung bisa diakses dewan juri.
 
 ## Arsitektur Teknis
-- **AI Model & SDK:** Google AI Studio (`gemini-2.5-flash`) via `google-genai` async SDK (`client.aio`) dengan *System Instructions*, *Multimodal Vision*, dan *Structured Outputs*.
+- **AI Model & SDK:** Google AI Studio (`gemini-3.5-flash-lite`) via `google-genai` async SDK (`client.aio`) dengan *System Instructions*, *Multimodal Vision*, dan *Structured Outputs*.
 - **Backend:** Python FastAPI + Uvicorn, auto-loader `.env`, normalisasi angka respons, dan *rate limiter* per-IP ringan untuk melindungi kuota publik.
 - **Frontend:** HTML5 + Tailwind CSS + Chart.js (ringan, *mobile-friendly*, tanpa tahap build rumit).
 - **Hosting:** Google Cloud Run (containerized via `Dockerfile`).

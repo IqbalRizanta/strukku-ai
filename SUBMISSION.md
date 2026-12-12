@@ -9,7 +9,7 @@ Gunakan teks di bawah ini untuk mengisi formulir submission DevFest 2026 Hackath
 Mencatat pengeluaran harian dan membagi tagihan (*split bill*) setelah makan bersama adalah rutinitas sehari-hari mahasiswa, pekerja muda, dan keluarga yang sering menyita waktu. Memasukkan item struk satu per satu secara manual ke aplikasi pencatat keuangan terasa melelahkan sehingga banyak orang akhirnya berhenti mencatat pengeluaran. Di sisi lain, saat patungan dengan teman, menghitung proporsi pajak (PPN/PB1), biaya layanan (*service charge*), dan diskon secara manual sering memicu salah hitung.
 
 ## Solution & Features
-**StrukKu AI** memanfaatkan kemampuan multimodal, *system instructions*, dan *structured outputs* dari **Gemini 2.5 Flash (Google AI Studio)** serta di-hosting secara publik di **Google Cloud Run** tanpa login atau paywall. Pengguna cukup mengunggah foto struk (atau mengetik pengeluaran dalam bahasa sehari-hari), lalu aplikasi otomatis mengekstrak setiap item dan mengubahnya menjadi data siap pakai:
+**StrukKu AI** memanfaatkan kemampuan multimodal, *system instructions*, dan *structured outputs* dari **Gemini 3.5 Flash-Lite (Google AI Studio)** serta di-hosting secara publik di **Google Cloud Run** tanpa login atau paywall. Pengguna cukup mengunggah foto struk (atau mengetik pengeluaran dalam bahasa sehari-hari), lalu aplikasi otomatis mengekstrak setiap item dan mengubahnya menjadi data siap pakai:
 1. **Multimodal Receipt Extraction:** Membaca foto struk belanja secara akurat hingga rincian item, pajak, *service charge*, dan diskon dalam hitungan detik.
 2. **Proportional Split Bill & Salin WhatsApp:** Cukup klik nama pemesan pada tiap menu (termasuk menu *sharing*), pajak dan biaya layanan dihitung proporsional otomatis, lalu ringkasan tagihan bisa langsung disalin ke grup WhatsApp.
 3. **Catat Teks Alami & Insight Hemat AI:** Mendukung input teks bebas sekaligus memberikan saran penghematan harian yang kontekstual.
@@ -26,7 +26,7 @@ Mencatat pengeluaran harian dan membagi tagihan (*split bill*) setelah makan ber
 
 - **[0:20 – 0:55] Live Demo 1 — Scan Struk Multimodal & Structured Output (35 detik)**
   *(Klik tombol sampel "Kafe & Nongkrong" atau unggah foto struk)*
-  "Di sini saya langsung klik salah satu struk sampel kafe. Gambar struk dikirim ke Gemini 2.5 Flash dengan System Instructions dan Structured Outputs. Dalam beberapa detik, seluruh item, harga, PB1 10%, service charge, hingga kategori dan insight hemat harian langsung terekstrak rapi. Di tab JSON Output, kita juga bisa melihat struktur datanya konsisten 100%."
+  "Di sini saya langsung klik salah satu struk sampel kafe. Gambar struk dikirim ke Gemini 3.5 Flash-Lite dengan System Instructions dan Structured Outputs. Dalam beberapa detik, seluruh item, harga, PB1 10%, service charge, hingga kategori dan insight hemat harian langsung terekstrak rapi. Di tab JSON Output, kita juga bisa melihat struktur datanya konsisten 100%."
 
 - **[0:55 – 1:25] Live Demo 2 — Split Bill Proporsional & Salin WhatsApp (30 detik)**
   *(Pindah ke tab "Split Bill", klik beberapa nama peserta pada item, lalu klik "Salin ke WhatsApp")*

@@ -118,7 +118,7 @@ EXT_TO_MIME = {
 
 
 def get_gemini_model() -> str:
-    return os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    return os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 
 
 def get_gemini_client() -> genai.Client:
@@ -128,16 +128,10 @@ def get_gemini_client() -> genai.Client:
             status_code=503,
             detail="GEMINI_API_KEY belum dikonfigurasi di environment server. Set GEMINI_API_KEY dari Google AI Studio terlebih dahulu.",
         )
-    use_vertex = api_key.startswith("AQ.") or os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "").strip().lower() in (
-        "1",
-        "true",
-        "yes",
-    )
-    cache_key = f"{'vertex' if use_vertex else 'aistudio'}:{api_key}"
-    client = _client_cache.get(cache_key)
+    client = _client_cache.get(api_key)
     if client is None:
-        client = genai.Client(vertexai=True, api_key=api_key) if use_vertex else genai.Client(api_key=api_key)
-        _client_cache[cache_key] = client
+        client = genai.Client(api_key=api_key)
+        _client_cache[api_key] = client
     return client
 
 
